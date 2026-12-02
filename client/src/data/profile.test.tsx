@@ -37,7 +37,7 @@ describe("求職個人網站", () => {
     expect(contactEmail).toBe("lspss97137@gmail.com");
     expect(text).toContain(contactEmail);
     expect(text).not.toMatch(/09\d{8}|十興路|305巷|3樓之3/);
-    expect(text).not.toContain("國立臺北大學");
+    expect(text).toContain("國立臺北大學 資訊管理研究所");
     expect(text).not.toContain("TOEIC");
   });
 

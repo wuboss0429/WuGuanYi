@@ -113,6 +113,7 @@ export default function Home() {
   const [copyError, setCopyError] = useState(false);
   const t = ui[lang];
   const localized = useMemo(() => localizedProjects(projects, lang), [lang]);
+  const projectOrder = ["pos", "ar-education", "lucao", "linux"];
   const filters = filtersByLang[lang];
   useEffect(() => {
     localStorage.setItem("portfolio-lang", lang);
@@ -151,11 +152,15 @@ export default function Home() {
     }
   };
   const selectedCategory = ["", "網站與系統", "互動應用", "作業系統"][filter];
-  const visibleProjects = localized.filter(
-    p =>
-      filter === 0 ||
-      projects.find(source => source.id === p.id)?.category === selectedCategory
-  );
+  const visibleProjects = localized
+    .filter(
+      p =>
+        filter === 0 ||
+        projects.find(source => source.id === p.id)?.category === selectedCategory
+    )
+    .sort(
+      (a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id)
+    );
   const navItems = sectionIds.map((id, i) => ({ id, label: t.nav[i] }));
   const setLanguage = (next: Lang) => {
     setLang(next);
@@ -283,11 +288,42 @@ export default function Home() {
                 {t.knowMore}
                 <ArrowRight size={17} />
               </a>
+              {contactEmail && (
+                <a className="hero-email" href={`mailto:${contactEmail}`}>
+                  <Mail size={16} />
+                  {lang === "zh"
+                    ? "直接聯絡"
+                    : lang === "en"
+                      ? "Email me"
+                      : "이메일 보내기"}
+                </a>
+              )}
             </div>
-            <div className="hero-specialties">
-              <span>SYSTEM ANALYSIS</span>
-              <span className="tiny-star">✳</span>
-              <span>CLOUD & SOFTWARE</span>
+            <div className="hero-proof" aria-label="Career highlights">
+              <div>
+                <strong>WISTRON</strong>
+                <span>
+                  {lang === "zh"
+                    ? "IT／系統分析實習"
+                    : lang === "en"
+                      ? "IT / systems internship"
+                      : "IT·시스템 분석 인턴"}
+                </span>
+              </div>
+              <div>
+                <strong>TOP 10</strong>
+                <span>
+                  {lang === "zh"
+                    ? "全國雲端運算競賽"
+                    : lang === "en"
+                      ? "National cloud competition"
+                      : "전국 클라우드 대회"}
+                </span>
+              </div>
+              <div>
+                <strong>AWS</strong>
+                <span>Cloud Practitioner</span>
+              </div>
             </div>
           </div>
           <div className="hero-visual">
@@ -340,56 +376,56 @@ export default function Home() {
           <div className="stats page-width">
             <div className="stat">
               <span className="stat-value">
-                06<span>yrs</span>
+                2023
               </span>
               <div>
                 {lang === "zh"
-                  ? "資訊科技學習"
+                  ? "緯創 IT 實習"
                   : lang === "en"
-                    ? "Years in IT learning"
-                    : "IT 학습 경험"}
+                    ? "Wistron IT internship"
+                    : "Wistron IT 인턴십"}
                 <span>
                   {lang === "zh"
-                    ? "持續累積的技術底子"
+                    ? "企業系統與 SQL Server"
                     : lang === "en"
-                      ? "A growing technical foundation"
-                      : "계속 쌓아온 기술 기반"}
+                      ? "Enterprise systems & SQL Server"
+                      : "기업 시스템·SQL Server"}
                 </span>
               </div>
             </div>
             <div className="stat">
-              <span className="stat-value">02</span>
+              <span className="stat-value">Top 10</span>
               <div>
                 {lang === "zh"
-                  ? "國際交流場域"
+                  ? "雲端運算競賽"
                   : lang === "en"
-                    ? "Global experiences"
-                    : "국제 교류 경험"}
+                    ? "Cloud competition"
+                    : "클라우드 대회"}
                 <span>
                   {lang === "zh"
-                    ? "日本交流 × EMI 跨國團隊"
+                    ? "北區第 5 名・全國前 10"
                     : lang === "en"
-                      ? "Japan exchange × EMI teams"
-                      : "일본 교류 × EMI 팀워크"}
+                      ? "5th North Division · national top 10"
+                      : "북부 5위·전국 Top 10"}
                 </span>
               </div>
             </div>
             <div className="stat">
               <span className="stat-value">
-                10<span>+</span>
+                04
               </span>
               <div>
                 {lang === "zh"
-                  ? "競賽與專題成果"
+                  ? "代表作品"
                   : lang === "en"
-                    ? "Projects & competitions"
-                    : "프로젝트·대회 성과"}
+                    ? "Featured projects"
+                    : "주요 프로젝트"}
                 <span>
                   {lang === "zh"
-                    ? "把學習做成可展示的成果"
+                    ? "系統、網站、AR 與 Linux"
                     : lang === "en"
-                      ? "Learning made visible"
-                      : "배움을 결과물로"}
+                      ? "Systems, web, AR & Linux"
+                      : "시스템·웹·AR·Linux"}
                 </span>
               </div>
             </div>
@@ -700,6 +736,16 @@ export default function Home() {
                     </h3>
                   </button>
                   <p className="project-description">{project.description}</p>
+                  <p className="project-contribution">
+                    <strong>
+                      {lang === "zh"
+                        ? "我的貢獻"
+                        : lang === "en"
+                          ? "My contribution"
+                          : "나의 기여"}
+                    </strong>
+                    {project.contribution}
+                  </p>
                   <div className="project-bottom">
                     <div className="project-tags">
                       {project.tags.slice(0, 3).map(tag => (

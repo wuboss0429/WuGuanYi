@@ -2510,3 +2510,97 @@ h2 {
     font-size: 12px;
   }
 }
+
+/* HR scan layer: role, evidence, and contact should read before decorative copy. */
+.hero-actions {
+  flex-wrap: wrap;
+  row-gap: 16px;
+}
+.hero-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--terracotta);
+  font-size: 14px;
+  font-weight: 650;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+.hero-email:hover {
+  color: var(--ink);
+}
+.hero-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 37px;
+  max-width: 620px;
+  border-top: 1px solid #d5d5c9;
+  padding-top: 18px;
+}
+.hero-proof div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hero-proof strong {
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+.hero-proof span {
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.stat-value {
+  white-space: nowrap;
+  font-size: 34px;
+  letter-spacing: -1.5px;
+}
+.project-contribution {
+  color: #666b5e;
+  font-size: 13px;
+  line-height: 1.75;
+  margin-top: 12px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.project-contribution strong {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 6px;
+}
+@media (max-width: 760px) {
+  .hero-proof {
+    gap: 10px;
+  }
+  .hero-proof strong {
+    font-size: 13px;
+  }
+  .hero-proof span {
+    font-size: 11px;
+  }
+  .hero-email {
+    font-size: 13px;
+  }
+  .stat-value {
+    font-size: 28px;
+  }
+  .project-contribution {
+    font-size: 12px;
+  }
+}
+@media (max-width: 430px) {
+  .hero-proof {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .hero-proof div {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: baseline;
+  }
+}
