@@ -172,7 +172,7 @@ export default function Home() {
         <div className="header-inner">
           <a className="brand" href="#" aria-label="Guan-Yi Wu, home">
             <span className="brand-mark">
-              gw<span>.</span>
+              Guan-Yi Wu<span>.</span>
             </span>
             <span className="brand-name">
               吳冠毅<span>PERSONAL PORTFOLIO</span>
@@ -933,7 +933,7 @@ export default function Home() {
       <footer className="site-footer page-width">
         <div className="footer-top">
           <a className="brand-mark" href="#" aria-label="Home">
-            gw<span>.</span>
+            Guan-Yi Wu<span>.</span>
           </a>
           <span>{t.footer}</span>
           <a className="back-top" href="#">
@@ -944,10 +944,10 @@ export default function Home() {
           <span>© {new Date().getFullYear()} 吳冠毅 · Personal Portfolio</span>
           <p>
             {lang === "zh"
-              ? "研究所與國際交流內容依 2024–2025 年提供資料整理。研究方向為規劃，非已完成論文。"
+              ? "研究所與國際交流內容依 2024–2026 年提供資料整理。研究方向為規劃，非已完成論文。"
               : lang === "en"
-                ? "Graduate and global experiences are based on the supplied 2024–2025 materials. Research directions are planned, not completed papers."
-                : "대학원·국제 교류 내용은 제공된 2024–2025 자료를 바탕으로 정리했습니다. 연구 방향은 계획이며 완료된 논문이 아닙니다."}
+                ? "Graduate and global experiences are based on the supplied 2024–2026 materials. Research directions are planned, not completed papers."
+                : "대학원·국제 교류 내용은 제공된 2024–2026 자료를 바탕으로 정리했습니다. 연구 방향은 계획이며 완료된 논문이 아닙니다."}
           </p>
           <span>BUILT WITH CURIOSITY.</span>
         </div>

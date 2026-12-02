@@ -17,10 +17,10 @@
 - **Signature Elements**：角括號字標、細橫線章節索引、陶土色圓點與大箭頭。
 - **Interaction Philosophy**：導覽平滑定位，作品按類型即時篩選，詳細內容以可關閉的無障礙對話框顯示。
 - **Animation**：首屏輕微上移淡入，互動箭頭小幅位移，卡片圖片縮放不超過1.03；遵循 reduced-motion，無自動輪播。
-- **Typography System**：Noto Sans TC中文內文與標題，Manrope 英文標籤及數字；主標 56–80px、區標32–42px、內文15–17px，以字距與粗細取代花俏裝飾。
+- **Typography System**：Noto Sans TC中文內文與標題，Manrope 英文標籤及數字；主標 56–80px、區標32–42px、主要內文14–17px，並放大導覽、作品與交流卡片的輔助文字，以字距與粗細取代花俏裝飾。
 - **Brand Essence**：以需求理解連結程式實作的資訊管理人才，面向尋找系統分析及軟體開發能力的招募者；可靠、積極、細膩。
 - **Brand Voice**：直接、有根據且親切。例：「理解需求，讓想法落地。」「從系統分析到程式實作，持續把問題變成解法。」
-- **Wordmark & Logo**：「gw.」手感幾何小字標搭陶土色方形與姓名，不使用不存在的英文姓名。
+- **Wordmark & Logo**：以「Guan-Yi Wu.」完整英文姓名作為文字標誌，搭配陶土色句點與中文姓名，避免訪客需要猜測 `gw.` 的含義。
 - **Signature Brand Color**：陶土橘 #AD5138。
 
 ## 專案結構

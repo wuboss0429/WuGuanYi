@@ -2383,3 +2383,130 @@ h2 {
     height: 35px;
   }
 }
+
+/* Readability pass: keep the editorial layout while giving supporting text more room. */
+.brand-mark {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+.brand-name {
+  font-size: 16px;
+}
+.brand-name > span {
+  font-size: 9px;
+}
+.desktop-nav a {
+  font-size: 14px;
+}
+.resume-button {
+  font-size: 13px;
+}
+.resume-button small {
+  font-size: 9px;
+}
+.hero-description {
+  font-size: 16px;
+}
+.button {
+  font-size: 14px;
+}
+.quiet-link {
+  font-size: 14px;
+}
+.hero-specialties {
+  font-size: 10px;
+}
+.about-text p {
+  font-size: 15px;
+}
+.education-line {
+  font-size: 12px;
+}
+.education-line small {
+  font-size: 10px;
+}
+.section-index {
+  font-size: 11px;
+}
+.section-index > span:first-child {
+  font-size: 11px;
+}
+.skill-group > p {
+  font-size: 10px;
+}
+.tags span {
+  font-size: 11px;
+}
+.section-heading p {
+  font-size: 14px;
+}
+.filters button {
+  font-size: 13px;
+}
+.filter-hint {
+  font-size: 10px;
+}
+.project-meta {
+  font-size: 11px;
+}
+.project-description {
+  font-size: 13px;
+}
+.project-tags span {
+  font-size: 11px;
+}
+.timeline-item > p,
+.timeline-item > ul {
+  font-size: 13px;
+}
+.eyebrow {
+  font-size: 10px;
+}
+.graduate-heading p {
+  font-size: 14px;
+}
+.graduate-badge {
+  font-size: 10px;
+}
+.graduate-research strong {
+  font-size: 10px;
+}
+.graduate-research p,
+.exchange-card p {
+  font-size: 13px;
+}
+.milestones > div > p {
+  font-size: 13px;
+}
+.milestones li {
+  font-size: 12px;
+}
+.language-switcher button,
+.mobile-languages button {
+  font-size: 11px;
+}
+.contact-kicker,
+.contact-description {
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .hero-description {
+    font-size: 15px;
+  }
+  .about-text p {
+    font-size: 14px;
+  }
+  .desktop-nav a {
+    font-size: 13px;
+  }
+  .exchange-card h3 {
+    font-size: 16px;
+  }
+  .exchange-card p {
+    font-size: 12px;
+  }
+  .milestones li {
+    font-size: 12px;
+  }
+}
