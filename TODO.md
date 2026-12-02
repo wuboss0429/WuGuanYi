@@ -5,7 +5,7 @@
 - [x] 專長與成果：呈現SQL Server/MySQL、Java/VB/C#/C、Unity/Firebase、GitHub/Netlify與Linux/VirtualBox；精選AR教育、鹿上有草、POS與Linux四個已載明作品，提供分類篩選與詳細內容，使用履歷真實作品圖。
 - [x] 聯絡與履歷：不發布手機、住址或原始備審文件；使用者已同意公開履歷Email，加入mail-to與可回報結果的複製按鈕。提供不含敏感資料的精簡文字履歷下載。
 - [x] 互動與品質：行動導覽可展開收合並支援Escape、篩選使用React狀態、原生dialog支援鍵盤與關閉、TXT下載使用UTF-8 BOM與Blob，尊重減少動畫設定。pnpm check通過；3個測試檔12項測試全數通過；pnpm build:static通過並產生可直接閱讀的HTML；預覽首頁、路由清單與圖片HTTP 200。唯讀審查未發現確認的阻擋問題；未使用瀏覽器或截圖測試。
-- [x] 儲存版本：已設定本人照片作為專案標誌，完成靜態發布設定，將本交付成果與文件一併儲存為平台版本；auto_publish維持false，不手動公開發布。
+- [x] 儲存版本：已設定使用者最新提供的畢業照作為首頁照片、專案標誌與分享預覽圖，完成靜態發布設定；auto_publish維持false，不手動公開發布。
 
 ## 證據
 2026-12-02：型別檢查無錯誤；Vitest 3 files / 12 tests passed；Vite與靜態HTML產生成功。預覽服務由平台runtime/dev-commands管理，3000埠已監聽。公開原始碼隱私檢查通過，不含手機、住址與原始Word檔。

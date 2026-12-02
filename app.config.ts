@@ -1,4 +1,3 @@
 export default {
-  logoUrl:
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310519664114433621/QxEQsGnVjHtCWUCG.jpg",
+  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519664114433621/szpyNVUALcAKZUSm.jpg",
 };
