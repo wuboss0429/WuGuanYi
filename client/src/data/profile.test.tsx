@@ -68,4 +68,14 @@ describe("求職個人網站", () => {
         ?.title
     ).toBe("작지만 완전한 Linux");
   });
+
+  it("首頁顯示實際碩士論文的題目、方法與實驗限制", () => {
+    const html = renderToStaticMarkup(<Home />);
+    expect(html).toContain(
+      "於混合實境中即時重建被遮蔽之下半身人體姿態：以虛擬化身為例"
+    );
+    expect(html).toContain("JNGE");
+    expect(html).toContain("實際多人混合實境中的即時表現仍待驗證");
+    expect(html).not.toContain("研究方向為規劃");
+  });
 });

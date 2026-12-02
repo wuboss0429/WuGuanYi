@@ -498,11 +498,12 @@ export default function Home() {
                 <span className="eyebrow">{t.current}</span>
                 <h3>{t.master}</h3>
                 <div className="graduate-research">
-                  <Cloud size={24} />
+                  <FileText size={24} aria-hidden="true" />
                   <div>
                     <strong>{t.research}</strong>
                     <h4>{t.researchTitle}</h4>
                     <p>{t.researchText}</p>
+                    <p>{t.researchResult}</p>
                   </div>
                 </div>
               </div>
@@ -976,13 +977,7 @@ export default function Home() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} 吳冠毅 · Personal Portfolio</span>
-          <p>
-            {lang === "zh"
-              ? "研究所與國際交流內容依 2024–2026 年提供資料整理。研究方向為規劃，非已完成論文。"
-              : lang === "en"
-                ? "Graduate and global experiences are based on the supplied 2024–2026 materials. Research directions are planned, not completed papers."
-                : "대학원·국제 교류 내용은 제공된 2024–2026 자료를 바탕으로 정리했습니다. 연구 방향은 계획이며 완료된 논문이 아닙니다."}
-          </p>
+          <p>{t.graduateSources}</p>
           <span>BUILT WITH CURIOSITY.</span>
         </div>
       </footer>
