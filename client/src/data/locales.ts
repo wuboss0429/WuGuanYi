@@ -11,9 +11,9 @@ export const languageNames: Record<Lang, string> = {
 export const ui = {
   zh: {
     nav: ["關於我", "研究所與國際交流", "精選作品", "實習經歷", "聯絡我"],
-    availability: "尋找系統分析／軟體開發職位",
+    availability: "探索適合發揮的機會",
     greeting: "你好，我是吳冠毅",
-    heroTitle: "系統分析 ×|軟體開發求職者",
+    heroTitle: "把複雜的問題，|變成清楚可行的解法。",
     heroDescription:
       "具備需求訪談、資料庫整合與程式實作經驗，曾於緯創 IT／系統分析實習。|希望把使用者需求轉成可靠、可落地的系統解法。",
     explore: "查看系統分析案例",
@@ -93,9 +93,9 @@ export const ui = {
       "Experience",
       "Contact",
     ],
-    availability: "SEEKING SYSTEMS / SOFTWARE ROLES",
+    availability: "OPEN TO THE RIGHT OPPORTUNITY",
     greeting: "Hi, I’m Guan-Yi Wu",
-    heroTitle: "Systems analysis ×|software development",
+    heroTitle: "Turning complex problems|into clear, practical solutions.",
     heroDescription:
       "I bring experience in requirements communication, databases, and software implementation, including an IT / systems analysis internship at Wistron.|I turn user needs into practical, reliable system solutions.",
     explore: "See systems case studies",
@@ -172,9 +172,9 @@ export const ui = {
   },
   ko: {
     nav: ["소개", "대학원·글로벌", "주요 프로젝트", "경험", "연락하기"],
-    availability: "시스템 분석·소프트웨어 개발 직무를 찾고 있습니다",
+    availability: "나에게 맞는 기회를 찾고 있습니다",
     greeting: "안녕하세요, 우관이입니다",
-    heroTitle: "시스템 분석 ×|소프트웨어 개발",
+    heroTitle: "복잡한 문제를|명확하고 실현 가능한 해법으로.",
     heroDescription:
       "요구사항 소통, 데이터베이스, 소프트웨어 구현 경험을 갖추고 있으며 Wistron IT·시스템 분석 인턴 경험이 있습니다.|사용자 요구를 실현 가능한 시스템 해결책으로 연결합니다.",
     explore: "시스템 사례 보기",
