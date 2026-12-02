@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import {
   contactEmail,
-  createResumeText,
   projects,
   skillGroups,
   type Project,
@@ -84,20 +83,6 @@ function Lines({ text }: { text: string }) {
     </>
   );
 }
-function downloadResume() {
-  const blob = new Blob(["\uFEFF" + createResumeText()], {
-    type: "text/plain;charset=utf-8",
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "Wu_Guan-Yi_resume.txt";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export default function Home() {
   const [lang, setLang] = useState<Lang>(
     () =>
@@ -206,11 +191,15 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <button className="resume-button" onClick={downloadResume}>
+          <a
+            className="resume-button"
+            href="/CV.pdf"
+            download="Guan-Yi-Wu-CV.pdf"
+          >
             <ArrowDownToLine size={16} />
             <span>{t.download}</span>
-            <small>TXT</small>
-          </button>
+            <small>PDF</small>
+          </a>
           <button
             className="menu-toggle icon-button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -248,15 +237,14 @@ export default function Home() {
                 </button>
               ))}
             </div>
-            <button
-              onClick={() => {
-                downloadResume();
-                setMenuOpen(false);
-              }}
+            <a
+              href="/CV.pdf"
+              download="Guan-Yi-Wu-CV.pdf"
+              onClick={() => setMenuOpen(false)}
             >
               {t.download}
               <ArrowDownToLine size={18} />
-            </button>
+            </a>
           </nav>
         )}
       </header>

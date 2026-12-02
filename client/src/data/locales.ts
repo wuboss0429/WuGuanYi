@@ -18,7 +18,7 @@ export const ui = {
       "具備需求訪談、資料庫整合與程式實作經驗，曾於緯創 IT／系統分析實習。|希望把使用者需求轉成可靠、可落地的系統解法。",
     explore: "查看系統分析案例",
     knowMore: "查看實習與證照",
-    download: "下載簡歷",
+    download: "下載 CV",
     about: "關於我",
     aboutTitle: "把需求釐清，|把系統做好。",
     aboutText: [
@@ -100,7 +100,7 @@ export const ui = {
       "I bring experience in requirements communication, databases, and software implementation, including an IT / systems analysis internship at Wistron.|I turn user needs into practical, reliable system solutions.",
     explore: "See systems case studies",
     knowMore: "Experience & credentials",
-    download: "Download résumé",
+    download: "Download CV",
     about: "About me",
     aboutTitle: "Clarify the need.|Build the right system.",
     aboutText: [
@@ -179,7 +179,7 @@ export const ui = {
       "요구사항 소통, 데이터베이스, 소프트웨어 구현 경험을 갖추고 있으며 Wistron IT·시스템 분석 인턴 경험이 있습니다.|사용자 요구를 실현 가능한 시스템 해결책으로 연결합니다.",
     explore: "시스템 사례 보기",
     knowMore: "경험·자격 보기",
-    download: "이력서 다운로드",
+    download: "CV 다운로드",
     about: "소개",
     aboutTitle: "요구를 명확히 하고|올바른 시스템을 만듭니다.",
     aboutText: [
