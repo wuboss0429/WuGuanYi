@@ -500,10 +500,46 @@ export default function Home() {
                 </article>
                 <article className="exchange-card">
                   <span className="exchange-icon">
+                    <Globe2 size={21} />
+                  </span>
+                  <div>
+                    <span className="eyebrow">02 / {t.international}</span>
+                    <h3>{t.korea}</h3>
+                    <p>{t.koreaText}</p>
+                    <div className="project-tags">
+                      <span>South Korea</span>
+                      <span>Busan</span>
+                      <span>Pusan National University</span>
+                    </div>
+                  </div>
+                </article>
+                <article className="exchange-card">
+                  <span className="exchange-icon">
                     <BookOpen size={21} />
                   </span>
                   <div>
-                    <span className="eyebrow">02 / EMI</span>
+                    <span className="eyebrow">03 / {t.current}</span>
+                    <h3>{t.exchange}</h3>
+                    <p>
+                      {lang === "zh"
+                        ? "2026 年 9 月 1 日至 12 月 18 日，於韓國大邱慶北大學進行交換學生學習，持續累積跨文化學習與校園交流經驗。"
+                        : lang === "en"
+                          ? "From September 1 to December 18, 2026, I am studying as an exchange student at Kyungpook National University in Daegu, continuing to build cross-cultural learning and campus exchange experience."
+                          : "2026년 9월 1일부터 12월 18일까지 대구 경북대학교에서 교환학생으로 공부하며 다문화 학습과 캠퍼스 교류 경험을 쌓고 있습니다."}
+                    </p>
+                    <div className="project-tags">
+                      <span>Daegu</span>
+                      <span>Kyungpook National University</span>
+                      <span>{t.current}</span>
+                    </div>
+                  </div>
+                </article>
+                <article className="exchange-card">
+                  <span className="exchange-icon">
+                    <Cloud size={21} />
+                  </span>
+                  <div>
+                    <span className="eyebrow">04 / EMI</span>
                     <h3>{t.emi}</h3>
                     <p>{t.emiText}</p>
                     <div className="project-tags">

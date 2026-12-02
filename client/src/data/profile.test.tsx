@@ -57,7 +57,7 @@ describe("求職個人網站", () => {
     expect(ui.zh.nav).toHaveLength(5);
     expect(ui.en.graduate).toContain("Graduate");
     expect(ui.ko.graduate).toContain("대학원");
-    expect(ui.zh.milestoneItems).toHaveLength(5);
+    expect(ui.zh.milestoneItems).toHaveLength(7);
     expect(
       localizedProjects(projects, "en").find(
         project => project.id === "ar-education"

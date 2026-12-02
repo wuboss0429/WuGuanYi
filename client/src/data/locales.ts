@@ -38,6 +38,7 @@ export const ui = {
       "研究所階段，我持續把資訊管理、雲端技術與永續議題連在一起，也透過日本交流、EMI 課程與國際研討會，練習在不同文化與專業之間溝通。",
     current: "CURRENTLY",
     master: "國立臺北大學資訊管理研究所・碩二",
+    exchange: "2026・慶北大學交換學生",
     research: "研究與發展方向",
     researchTitle: "數位轉型 × 永續實踐",
     researchText:
@@ -46,11 +47,16 @@ export const ui = {
     japan: "2024・日本國際移動學習計畫",
     japanText:
       "參與研究交流、企業參訪與文化學習，與日本教授及學生交流數位創新、職業教育與資訊管理，也參訪 Rakuten 總部，理解科技與資料驅動決策如何支持全球電商。",
+    korea: "2025・韓國國際交流活動",
+    koreaText:
+      "前往釜山、晉州等地進行國際交流，並與釜山大學學生互動，從城市、文化與校園交流中拓展對韓國高等教育與跨文化合作的理解。",
     emi: "EMI・Software Engineering",
     emiText:
       "在全英語授課的軟體工程課程中，與來自不同國家的同學合作完成系統專案，練習系統整合、問題解決、英文簡報與跨文化協作。",
     milestones: "研究所階段里程碑",
     milestoneItems: [
+      "2026・9/1–12/18 韓國大邱慶北大學交換學生（進行中）",
+      "2025・10/27–10/31 韓國釜山、晉州國際交流，與釜山大學學生交流",
       "2025・TWSC2 雲端與服務運算研討會海報：接受論文 TWSC2-48",
       "2025・ICIM 國際資訊管理研討會：發表人，接受論文 DS10-205",
       "2025・第55屆全國技能競賽雲端運算：北區第5名、全國前10名",
@@ -116,6 +122,7 @@ export const ui = {
       "During graduate school, I have connected Information Management, cloud technology, and sustainability through Japan exchange, EMI courses, and international conferences.",
     current: "CURRENTLY",
     master: "National Taipei University・M.S. candidate, Year 2",
+    exchange: "2026・Exchange student at Kyungpook National University",
     research: "Research direction",
     researchTitle: "Digital transformation × sustainable practice",
     researchText:
@@ -124,11 +131,16 @@ export const ui = {
     japan: "2024・International Mobile Learning Program — Japan",
     japanText:
       "I exchanged ideas with Japanese professors and students on digital innovation, vocational education, and Information Management, and visited Rakuten headquarters to learn how technology and data-driven decisions support global e-commerce.",
+    korea: "2025・International exchange in South Korea",
+    koreaText:
+      "I visited Busan, Jinju, and other locations for an international exchange program, including interaction with students from Pusan National University, expanding my understanding of Korean higher education and cross-cultural collaboration.",
     emi: "EMI・Software Engineering",
     emiText:
       "In an English-medium Software Engineering course, I worked with classmates from different countries on a software system project, practicing integration, problem solving, English presentation, and cross-cultural collaboration.",
     milestones: "Graduate milestones",
     milestoneItems: [
+      "2026・Sep 1–Dec 18: exchange student at Kyungpook National University in Daegu (ongoing)",
+      "2025・Oct 27–31: international exchange in Busan and Jinju; interacted with Pusan National University students",
       "2025・TWSC2: poster, accepted paper TWSC2-48",
       "2025・ICIM: presenter, accepted paper DS10-205",
       "2025・55th National Skills Competition, Cloud Computing: 5th in the North Division; Top 10 nationally",
@@ -187,6 +199,7 @@ export const ui = {
       "대학원에서 정보관리, 클라우드 기술, 지속가능성을 일본 교류, EMI 수업, 국제 학술대회를 통해 연결하며 다양한 문화와 전문 분야 사이의 소통을 연습하고 있습니다.",
     current: "CURRENTLY",
     master: "국립타이베이대학교・정보관리대학원 석사 2년차",
+    exchange: "2026・경북대학교 교환학생",
     research: "연구 방향",
     researchTitle: "디지털 전환 × 지속가능한 실천",
     researchText:
@@ -195,11 +208,16 @@ export const ui = {
     japan: "2024・일본 국제 모바일 러닝 프로그램",
     japanText:
       "일본 교수와 학생들과 디지털 혁신, 직업교육, 정보관리에 대해 교류하고 Rakuten 본사를 방문하여 기술과 데이터 기반 의사결정이 글로벌 전자상거래를 지원하는 방식을 배웠습니다.",
+    korea: "2025・한국 국제 교류 활동",
+    koreaText:
+      "부산과 진주 등지를 방문해 국제 교류에 참여하고 부산대학교 학생들과 교류했습니다. 도시, 문화, 캠퍼스 교류를 통해 한국 고등교육과 다문화 협력에 대한 이해를 넓혔습니다.",
     emi: "EMI・Software Engineering",
     emiText:
       "영어로 진행된 소프트웨어 공학 수업에서 여러 국가의 학생들과 시스템 프로젝트를 완성하며 통합, 문제 해결, 영어 발표, 다문화 협업을 경험했습니다.",
     milestones: "대학원 주요 이정표",
     milestoneItems: [
+      "2026・9/1–12/18 대구 경북대학교 교환학생 (진행 중)",
+      "2025・10/27–10/31 부산·진주 국제 교류, 부산대학교 학생들과 교류",
       "2025・TWSC2: 포스터, 논문 TWSC2-48 채택",
       "2025・ICIM: 발표자, 논문 DS10-205 채택",
       "2025・제55회 전국기능경기대회 클라우드 컴퓨팅: 북부 5위, 전국 Top 10",
