@@ -561,6 +561,9 @@ h2 {
   font-size: 9px;
   margin-left: auto;
 }
+.education-proof {
+  margin-inline-start: 12px;
+}
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1135,8 +1138,24 @@ h2 {
   align-self: center;
   margin-left: auto;
 }
-.credential-year svg {
-  margin-top: 6px;
+.proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  margin-top: 3px;
+  color: #294b40;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.proof-link svg {
+  flex-shrink: 0;
+}
+a.proof-link:hover,
+.credential-item:hover .proof-link {
+  color: var(--terracotta);
 }
 .contact-section {
   background: #eae8de;
@@ -1917,9 +1936,6 @@ h2 {
     display: flex;
     align-items: center;
     gap: 12px;
-  }
-  .credential-year svg {
-    margin-top: 0;
   }
   .contact-section {
     padding-block: 53px;

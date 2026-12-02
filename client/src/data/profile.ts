@@ -67,8 +67,32 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "pos",
+    id: "linux",
     number: "03",
+    title: "小而完整的 Linux",
+    subtitle: "作業系統建置與核心精簡",
+    category: "作業系統",
+    year: "2022",
+    description:
+      "從虛擬機環境出發，探索 Shell 與核心編譯，在保留系統運作能力的同時精簡容量。",
+    tags: ["Linux", "C", "Shell", "VirtualBox"],
+    award: "作業系統學科競賽第二名",
+    challenge:
+      "在不影響基本系統運行的前提下，精簡 Kernel 並完成自製 Shell 與指令功能。",
+    contribution:
+      "利用 VirtualBox 建置 Linux 環境，撰寫可執行常用指令的 Shell，並以 C 語言開發自訂指令。針對核心編譯錯誤逐步查找原因並修正。",
+    result:
+      "完成核心大小為 10.08 MB 的系統成果，並取得作業系統學科競賽第二名。數字為原履歷記載的當時實作結果，非通用效能比較。",
+    images: [
+      {
+        src: "/images/linux.png",
+        alt: "Linux 自製 size 指令顯示核心大小 10.08 MB 的終端機截圖",
+      },
+    ],
+  },
+  {
+    id: "pos",
+    number: "04",
     title: "良好卵形燒",
     subtitle: "從店家需求出發的進銷存系統",
     category: "網站與系統",
@@ -88,30 +112,6 @@ export const projects: Project[] = [
       {
         src: "/images/pos-structure.png",
         alt: "良好卵形燒點餐、進貨與存貨系統架構",
-      },
-    ],
-  },
-  {
-    id: "linux",
-    number: "04",
-    title: "小而完整的 Linux",
-    subtitle: "作業系統建置與核心精簡",
-    category: "作業系統",
-    year: "2022",
-    description:
-      "從虛擬機環境出發，探索 Shell 與核心編譯，在保留系統運作能力的同時精簡容量。",
-    tags: ["Linux", "C", "Shell", "VirtualBox"],
-    award: "作業系統學科競賽第二名",
-    challenge:
-      "在不影響基本系統運行的前提下，精簡 Kernel 並完成自製 Shell 與指令功能。",
-    contribution:
-      "利用 VirtualBox 建置 Linux 環境，撰寫可執行常用指令的 Shell，並以 C 語言開發自訂指令。針對核心編譯錯誤逐步查找原因並修正。",
-    result:
-      "完成核心大小為 10.08 MB 的系統成果，並取得作業系統學科競賽第二名。數字為原履歷記載的當時實作結果，非通用效能比較。",
-    images: [
-      {
-        src: "/images/linux.png",
-        alt: "Linux 自製 size 指令顯示核心大小 10.08 MB 的終端機截圖",
       },
     ],
   },

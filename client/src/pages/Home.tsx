@@ -37,6 +37,42 @@ import {
 import ProjectDialog from "@/components/portfolio/ProjectDialog";
 
 const sectionIds = ["about", "graduate", "work", "experience", "contact"];
+const graduateMilestones = [
+  { id: "exchange" },
+  { id: "korea" },
+  { id: "itam", proof: "itam-31-2025.jpg" },
+  { id: "twsc2" },
+  { id: "icim", proof: "icim-2025.jpg" },
+  { id: "cloudSkills", proof: "cloud-computing-north-division-2025.jpg" },
+  { id: "mobile" },
+  { id: "awsAndEmi" },
+] as const;
+const credentials = [
+  {
+    title: "AWS Cloud Practitioner",
+    subtitle: "CLOUD FOUNDATIONS",
+    year: 2024,
+    icon: Cloud,
+    proof: "aws-cloud-practitioner.png",
+  },
+  {
+    title: "Oracle Java SE 8",
+    subtitle: "PROGRAMMER I (1Z0-808)",
+    year: 2023,
+    icon: FileText,
+    proof: "oracle-java-se-8.png",
+  },
+  {
+    title: "ERP Planner",
+    subtitle: "ENTERPRISE RESOURCE PLANNING",
+    year: 2023,
+    icon: Database,
+    proof: "erp-planner.jpg",
+  },
+];
+const gmailComposeUrl = contactEmail
+  ? `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm", fs: "1", to: contactEmail })}`
+  : null;
 const filtersByLang: Record<Lang, string[]> = {
   zh: ["全部作品", "網站與系統", "互動應用", "作業系統"],
   en: ["All work", "Web & Systems", "Interactive", "Operating Systems"],
@@ -98,7 +134,6 @@ export default function Home() {
   const [copyError, setCopyError] = useState(false);
   const t = ui[lang];
   const localized = useMemo(() => localizedProjects(projects, lang), [lang]);
-  const projectOrder = ["pos", "ar-education", "lucao", "linux"];
   const filters = filtersByLang[lang];
   useEffect(() => {
     localStorage.setItem("portfolio-lang", lang);
@@ -137,15 +172,12 @@ export default function Home() {
     }
   };
   const selectedCategory = ["", "網站與系統", "互動應用", "作業系統"][filter];
-  const visibleProjects = localized
-    .filter(
-      p =>
-        filter === 0 ||
-        projects.find(source => source.id === p.id)?.category === selectedCategory
-    )
-    .sort(
-      (a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id)
-    );
+  const visibleProjects = localized.filter(
+    project =>
+      filter === 0 ||
+      projects.find(source => source.id === project.id)?.category ===
+        selectedCategory
+  );
   const navItems = sectionIds.map((id, i) => ({ id, label: t.nav[i] }));
   const setLanguage = (next: Lang) => {
     setLang(next);
@@ -272,18 +304,19 @@ export default function Home() {
                 {t.explore}
                 <ArrowUpRight size={19} />
               </a>
-              <a className="quiet-link" href="#about">
+              <a className="quiet-link" href="#experience">
                 {t.knowMore}
                 <ArrowRight size={17} />
               </a>
-              {contactEmail && (
-                <a className="hero-email" href={`mailto:${contactEmail}`}>
+              {gmailComposeUrl && (
+                <a
+                  className="hero-email"
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Mail size={16} />
-                  {lang === "zh"
-                    ? "直接聯絡"
-                    : lang === "en"
-                      ? "Email me"
-                      : "이메일 보내기"}
+                  {t.send}
                 </a>
               )}
             </div>
@@ -430,16 +463,43 @@ export default function Home() {
               {t.aboutText.map(text => (
                 <p key={text}>{text}</p>
               ))}
-              <div className="education-line">
-                <span className="education-dot" />
-                <span>{t.school}</span>
-                <small>
-                  {lang === "zh"
-                    ? "碩二"
-                    : lang === "en"
-                      ? "M.S. Year 2"
-                      : "석사 2년차"}
-                </small>
+              <div>
+                <div className="education-line">
+                  <span className="education-dot" aria-hidden="true" />
+                  <span>{t.school}</span>
+                  <small>
+                    {lang === "zh"
+                      ? "碩二"
+                      : lang === "en"
+                        ? "M.S. Year 2"
+                        : "석사 2년차"}
+                  </small>
+                </div>
+                <a
+                  className="proof-link education-proof"
+                  href="/documents/graduate-transcript.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.graduateTranscript}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+              <div>
+                <div className="education-line">
+                  <span className="education-dot" aria-hidden="true" />
+                  <span>{t.undergrad}</span>
+                  <small>{t.undergradStatus}</small>
+                </div>
+                <a
+                  className="proof-link education-proof"
+                  href="/documents/undergraduate-transcript.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.undergradTranscript}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
@@ -497,29 +557,44 @@ export default function Home() {
               <div className="graduate-profile">
                 <span className="eyebrow">{t.current}</span>
                 <h3>{t.master}</h3>
+                <a
+                  className="proof-link"
+                  href="/documents/graduate-transcript.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.graduateTranscript}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
                 <div className="graduate-research">
                   <FileText size={24} aria-hidden="true" />
                   <div>
                     <strong>{t.research}</strong>
                     <h4>{t.researchTitle}</h4>
                     <p>{t.researchText}</p>
-                    <p>{t.researchResult}</p>
+                    <p>{t.researchKeywords}</p>
                   </div>
                 </div>
               </div>
               <div className="exchange-cards">
                 <article className="exchange-card">
                   <span className="exchange-icon">
-                    <Plane size={21} />
+                    <BookOpen size={21} />
                   </span>
                   <div>
-                    <span className="eyebrow">01 / {t.international}</span>
-                    <h3>{t.japan}</h3>
-                    <p>{t.japanText}</p>
+                    <span className="eyebrow">01 / {t.current}</span>
+                    <h3>{t.exchange}</h3>
+                    <p>
+                      {lang === "zh"
+                        ? "2026 年 9 月 1 日至 12 月 18 日，於韓國大邱慶北大學進行交換學生學習，持續累積跨文化學習與校園交流經驗。"
+                        : lang === "en"
+                          ? "From September 1 to December 18, 2026, I am studying as an exchange student at Kyungpook National University in Daegu, continuing to build cross-cultural learning and campus exchange experience."
+                          : "2026년 9월 1일부터 12월 18일까지 대구 경북대학교에서 교환학생으로 공부하며 다문화 학습과 캠퍼스 교류 경험을 쌓고 있습니다."}
+                    </p>
                     <div className="project-tags">
-                      <span>Japan</span>
-                      <span>Rakuten</span>
-                      <span>Cross-cultural</span>
+                      <span>Daegu</span>
+                      <span>Kyungpook National University</span>
+                      <span>{t.current}</span>
                     </div>
                   </div>
                 </article>
@@ -540,22 +615,16 @@ export default function Home() {
                 </article>
                 <article className="exchange-card">
                   <span className="exchange-icon">
-                    <BookOpen size={21} />
+                    <Plane size={21} />
                   </span>
                   <div>
-                    <span className="eyebrow">03 / {t.current}</span>
-                    <h3>{t.exchange}</h3>
-                    <p>
-                      {lang === "zh"
-                        ? "2026 年 9 月 1 日至 12 月 18 日，於韓國大邱慶北大學進行交換學生學習，持續累積跨文化學習與校園交流經驗。"
-                        : lang === "en"
-                          ? "From September 1 to December 18, 2026, I am studying as an exchange student at Kyungpook National University in Daegu, continuing to build cross-cultural learning and campus exchange experience."
-                          : "2026년 9월 1일부터 12월 18일까지 대구 경북대학교에서 교환학생으로 공부하며 다문화 학습과 캠퍼스 교류 경험을 쌓고 있습니다."}
-                    </p>
+                    <span className="eyebrow">03 / {t.international}</span>
+                    <h3>{t.japan}</h3>
+                    <p>{t.japanText}</p>
                     <div className="project-tags">
-                      <span>Daegu</span>
-                      <span>Kyungpook National University</span>
-                      <span>{t.current}</span>
+                      <span>Japan</span>
+                      <span>Rakuten</span>
+                      <span>Cross-cultural</span>
                     </div>
                   </div>
                 </article>
@@ -588,10 +657,25 @@ export default function Home() {
                 </p>
               </div>
               <ol>
-                {t.milestoneItems.map((item, i) => (
-                  <li key={item}>
-                    <span>0{i + 1}</span>
-                    {item}
+                {graduateMilestones.map((milestone, index) => (
+                  <li key={milestone.id}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      {t.milestoneItems[milestone.id]}
+                      {"proof" in milestone && (
+                        <div>
+                          <a
+                            className="proof-link"
+                            href={`/documents/${milestone.proof}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {t.proofLabels[milestone.id]}
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -875,42 +959,28 @@ export default function Home() {
               <span className="eyebrow">PROFESSIONAL CREDENTIALS</span>
               <h3>{t.credentials}</h3>
             </div>
-            <div className="credential-item">
-              <span className="credential-icon">
-                <FileText size={23} />
-              </span>
-              <div>
-                <h4>OCAJP Java</h4>
-                <p>JAVA PROGRAMMING</p>
-              </div>
-              <span className="credential-year">
-                2023 <ArrowUpRight size={16} />
-              </span>
-            </div>
-            <div className="credential-item">
-              <span className="credential-icon">
-                <Database size={23} />
-              </span>
-              <div>
-                <h4>ERP Planner</h4>
-                <p>ENTERPRISE RESOURCE PLANNING</p>
-              </div>
-              <span className="credential-year">
-                2023 <ArrowUpRight size={16} />
-              </span>
-            </div>
-            <div className="credential-item">
-              <span className="credential-icon">
-                <Cloud size={23} />
-              </span>
-              <div>
-                <h4>AWS Cloud Practitioner</h4>
-                <p>CLOUD FOUNDATIONS</p>
-              </div>
-              <span className="credential-year">
-                2024 <ArrowUpRight size={16} />
-              </span>
-            </div>
+            {credentials.map(({ title, subtitle, icon: Icon, year, proof }) => (
+              <a
+                className="credential-item"
+                key={proof}
+                href={`/documents/${proof}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="credential-icon">
+                  <Icon size={23} aria-hidden="true" />
+                </span>
+                <div>
+                  <h4>{title}</h4>
+                  <p>{subtitle}</p>
+                  <span className="proof-link">
+                    {t.proofLabels.credential}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </span>
+                </div>
+                <span className="credential-year">{year}</span>
+              </a>
+            ))}
           </div>
         </section>
 
@@ -929,7 +999,7 @@ export default function Home() {
               <div className="contact-card">
                 <Mail size={27} strokeWidth={1.3} />
                 <h3>{t.keep}</h3>
-                {contactEmail && (
+                {contactEmail && gmailComposeUrl && (
                   <>
                     <a className="email-link" href={`mailto:${contactEmail}`}>
                       {contactEmail}
@@ -938,7 +1008,9 @@ export default function Home() {
                     <div className="contact-actions">
                       <a
                         className="button button-dark"
-                        href={`mailto:${contactEmail}?subject=${encodeURIComponent("工作機會交流｜吳冠毅")}`}
+                        href={gmailComposeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
                         {t.send}
                         <ArrowUpRight size={17} />
