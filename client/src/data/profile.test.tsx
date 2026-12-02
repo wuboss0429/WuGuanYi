@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import Home from "../pages/Home";
 import { contactEmail, createResumeText, projects } from "./profile";
+import { localizedProjects, ui } from "./locales";
 
 describe("求職個人網站", () => {
   it("顯示四項真實作品且分類可涵蓋所有作品", () => {
@@ -50,5 +51,21 @@ describe("求職個人網站", () => {
     expect(html).toContain("鹿上有草");
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).not.toContain("聯絡信箱尚未公開");
+  });
+
+  it("提供繁中、英文、韓文文案與研究所國際交流內容", () => {
+    expect(ui.zh.nav).toHaveLength(5);
+    expect(ui.en.graduate).toContain("Graduate");
+    expect(ui.ko.graduate).toContain("대학원");
+    expect(ui.zh.milestoneItems).toHaveLength(5);
+    expect(
+      localizedProjects(projects, "en").find(
+        project => project.id === "ar-education"
+      )?.title
+    ).toBe("Jangwon & Jidi");
+    expect(
+      localizedProjects(projects, "ko").find(project => project.id === "linux")
+        ?.title
+    ).toBe("작지만 완전한 Linux");
   });
 });

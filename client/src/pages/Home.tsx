@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowDownToLine,
@@ -6,7 +6,6 @@ import {
   ArrowUp,
   ArrowUpRight,
   Check,
-  ChevronRight,
   Code2,
   Copy,
   Database,
@@ -18,6 +17,10 @@ import {
   Sparkles,
   Trophy,
   X,
+  Globe2,
+  Plane,
+  BookOpen,
+  Cloud,
 } from "lucide-react";
 import {
   contactEmail,
@@ -26,78 +29,116 @@ import {
   skillGroups,
   type Project,
 } from "@/data/profile";
+import {
+  languageNames,
+  localizedProjects,
+  ui,
+  type Lang,
+} from "@/data/locales";
 import ProjectDialog from "@/components/portfolio/ProjectDialog";
 
-const navItems = [
-  { id: "about", label: "關於我" },
-  { id: "work", label: "精選作品" },
-  { id: "experience", label: "實習經歷" },
-  { id: "contact", label: "聯絡我" },
-];
-const filters = ["全部作品", "網站與系統", "互動應用", "作業系統"] as const;
+const sectionIds = ["about", "graduate", "work", "experience", "contact"];
+const filtersByLang: Record<Lang, string[]> = {
+  zh: ["全部作品", "網站與系統", "互動應用", "作業系統"],
+  en: ["All work", "Web & Systems", "Interactive", "Operating Systems"],
+  ko: ["전체", "웹·시스템", "인터랙티브", "운영체제"],
+};
+const categoryMap: Record<Lang, Record<string, string>> = {
+  zh: {
+    全部作品: "全部作品",
+    網站與系統: "網站與系統",
+    互動應用: "互動應用",
+    作業系統: "作業系統",
+  },
+  en: {
+    "All work": "All work",
+    "Web & Systems": "Web & Systems",
+    Interactive: "Interactive",
+    "Operating Systems": "Operating Systems",
+  },
+  ko: {
+    전체: "전체",
+    "웹·시스템": "웹·시스템",
+    인터랙티브: "인터랙티브",
+    운영체제: "운영체제",
+  },
+};
 
-function SectionIndex({
-  number,
-  english,
-}: {
-  number: string;
-  english: string;
-}) {
+function SectionIndex({ number, label }: { number: string; label: string }) {
   return (
     <div className="section-index">
       <span>{number}</span>
-      <span>{english}</span>
+      <span>{label}</span>
     </div>
   );
 }
-
+function Lines({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("|").map((line, i) => (
+        <span key={i}>
+          {line}
+          {i < text.split("|").length - 1 && <br />}
+        </span>
+      ))}
+    </>
+  );
+}
 function downloadResume() {
   const blob = new Blob(["\uFEFF" + createResumeText()], {
     type: "text/plain;charset=utf-8",
   });
   const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = "吳冠毅_求職簡歷.txt";
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Wu_Guan-Yi_resume.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export default function Home() {
+  const [lang, setLang] = useState<Lang>(
+    () =>
+      (typeof window !== "undefined" &&
+        (localStorage.getItem("portfolio-lang") as Lang)) ||
+      "zh"
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
-  const [filter, setFilter] = useState<(typeof filters)[number]>("全部作品");
+  const [filter, setFilter] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-
+  const t = ui[lang];
+  const localized = useMemo(() => localizedProjects(projects, lang), [lang]);
+  const filters = filtersByLang[lang];
+  useEffect(() => {
+    localStorage.setItem("portfolio-lang", lang);
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
+  }, [lang]);
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-15% 0px -65% 0px", threshold: 0 }
+      entries =>
+        entries.forEach(
+          entry => entry.isIntersecting && setActive(entry.target.id)
+        ),
+      { rootMargin: "-15% 0px -65% 0px" }
     );
-    navItems.forEach(item => {
-      const node = document.getElementById(item.id);
-      if (node) observer.observe(node);
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
     });
     return () => observer.disconnect();
   }, []);
-
   useEffect(() => {
     if (!menuOpen) return;
-    const closeWithEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", closeWithEscape);
-    return () => window.removeEventListener("keydown", closeWithEscape);
+    const close = (e: KeyboardEvent) =>
+      e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
   }, [menuOpen]);
-
   const copyEmail = async () => {
     if (!contactEmail) return;
     try {
@@ -109,18 +150,27 @@ export default function Home() {
       setCopyError(true);
     }
   };
-  const visibleProjects = projects.filter(
-    project => filter === "全部作品" || project.category === filter
+  const selectedCategory = ["", "網站與系統", "互動應用", "作業系統"][filter];
+  const visibleProjects = localized.filter(
+    p =>
+      filter === 0 ||
+      projects.find(source => source.id === p.id)?.category === selectedCategory
   );
+  const navItems = sectionIds.map((id, i) => ({ id, label: t.nav[i] }));
+  const setLanguage = (next: Lang) => {
+    setLang(next);
+    setMenuOpen(false);
+    setFilter(0);
+  };
 
   return (
     <>
       <a href="#main" className="skip-link">
-        跳至主要內容
+        Skip to content
       </a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#" aria-label="吳冠毅，回到首頁">
+          <a className="brand" href="#" aria-label="Guan-Yi Wu, home">
             <span className="brand-mark">
               gw<span>.</span>
             </span>
@@ -128,7 +178,7 @@ export default function Home() {
               吳冠毅<span>PERSONAL PORTFOLIO</span>
             </span>
           </a>
-          <nav className="desktop-nav" aria-label="主要導覽">
+          <nav className="desktop-nav" aria-label="Primary navigation">
             {navItems.map(item => (
               <a
                 key={item.id}
@@ -139,9 +189,21 @@ export default function Home() {
               </a>
             ))}
           </nav>
+          <div className="language-switcher" aria-label="Language selector">
+            {(Object.keys(languageNames) as Lang[]).map(code => (
+              <button
+                key={code}
+                className={lang === code ? "selected" : ""}
+                onClick={() => setLanguage(code)}
+                aria-pressed={lang === code}
+              >
+                {languageNames[code]}
+              </button>
+            ))}
+          </div>
           <button className="resume-button" onClick={downloadResume}>
             <ArrowDownToLine size={16} />
-            <span>下載簡歷</span>
+            <span>{t.download}</span>
             <small>TXT</small>
           </button>
           <button
@@ -149,7 +211,7 @@ export default function Home() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? "關閉導覽選單" : "開啟導覽選單"}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
@@ -158,7 +220,7 @@ export default function Home() {
           <nav
             className="mobile-nav"
             id="mobile-menu"
-            aria-label="行動裝置導覽"
+            aria-label="Mobile navigation"
           >
             {navItems.map(item => (
               <a
@@ -170,13 +232,24 @@ export default function Home() {
                 <ArrowUpRight size={18} />
               </a>
             ))}
+            <div className="mobile-languages">
+              {(Object.keys(languageNames) as Lang[]).map(code => (
+                <button
+                  key={code}
+                  className={lang === code ? "selected" : ""}
+                  onClick={() => setLanguage(code)}
+                >
+                  {languageNames[code]}
+                </button>
+              ))}
+            </div>
             <button
               onClick={() => {
                 downloadResume();
                 setMenuOpen(false);
               }}
             >
-              下載簡歷（TXT）
+              {t.download}
               <ArrowDownToLine size={18} />
             </button>
           </nav>
@@ -188,34 +261,33 @@ export default function Home() {
           <div className="hero-copy">
             <div className="availability">
               <span className="status-dot" />
-              探索新的工作機會
+              {t.availability}
               <span className="availability-rule" />
             </div>
             <p className="hero-greeting">
-              你好，我是吳冠毅<span className="greeting-dot">。</span>
+              {t.greeting}
+              <span className="greeting-dot">.</span>
             </p>
             <h1 id="hero-title">
-              理解需求，
-              <br />
-              <span>讓想法落地。</span>
+              <Lines text={t.heroTitle} />
             </h1>
             <p className="hero-description">
-              以資訊管理為起點，連結系統分析與程式開發。
-              <br className="desktop-break" />
-              喜歡拆解問題，也享受和團隊一起做出解答的過程。
+              <Lines text={t.heroDescription} />
             </p>
             <div className="hero-actions">
               <a className="button button-dark" href="#work">
-                探索我的作品 <ArrowUpRight size={19} />
+                {t.explore}
+                <ArrowUpRight size={19} />
               </a>
               <a className="quiet-link" href="#about">
-                多認識我一點 <ArrowRight size={17} />
+                {t.knowMore}
+                <ArrowRight size={17} />
               </a>
             </div>
             <div className="hero-specialties">
               <span>SYSTEM ANALYSIS</span>
               <span className="tiny-star">✳</span>
-              <span>SOFTWARE DEVELOPMENT</span>
+              <span>CLOUD & SOFTWARE</span>
             </div>
           </div>
           <div className="hero-visual">
@@ -227,22 +299,34 @@ export default function Home() {
               <img
                 className="portrait"
                 src="/images/portrait.jpg"
-                alt="吳冠毅的個人照片"
+                alt={
+                  lang === "zh" ? "吳冠毅的個人照片" : "Portrait of Guan-Yi Wu"
+                }
                 width="366"
-                height="366"
+                height="505"
                 fetchPriority="high"
               />
               <div className="portrait-corner corner-bottom" />
               <span className="portrait-caption">
-                CURIOUS MIND. HANDS-ON SPIRIT.
+                CURIOUS MIND. GLOBAL OUTLOOK.
               </span>
             </div>
             <div className="portrait-sticker">
               <Sparkles size={16} />
               <span>
-                用好奇心探索
+                {lang === "zh"
+                  ? "用好奇心探索"
+                  : lang === "en"
+                    ? "LEARN WITH CURIOSITY"
+                    : "호기심으로 배우고"}
                 <br />
-                <strong>用行動累積可能</strong>
+                <strong>
+                  {lang === "zh"
+                    ? "用行動累積可能"
+                    : lang === "en"
+                      ? "BUILD WITH PURPOSE"
+                      : "책임감 있게 만듭니다"}
+                </strong>
               </span>
             </div>
             <div className="portrait-side">INFORMATION MANAGEMENT / TAIWAN</div>
@@ -256,48 +340,82 @@ export default function Home() {
           <div className="stats page-width">
             <div className="stat">
               <span className="stat-value">
-                10<span>+</span>
+                06<span>yrs</span>
               </span>
               <div>
-                專題開發經驗<span>從課堂知識到實際作品</span>
+                {lang === "zh"
+                  ? "資訊科技學習"
+                  : lang === "en"
+                    ? "Years in IT learning"
+                    : "IT 학습 경험"}
+                <span>
+                  {lang === "zh"
+                    ? "持續累積的技術底子"
+                    : lang === "en"
+                      ? "A growing technical foundation"
+                      : "계속 쌓아온 기술 기반"}
+                </span>
               </div>
             </div>
             <div className="stat">
               <span className="stat-value">02</span>
               <div>
-                緯創暑期實習<span>走進產線，也參與系統服務</span>
+                {lang === "zh"
+                  ? "國際交流場域"
+                  : lang === "en"
+                    ? "Global experiences"
+                    : "국제 교류 경험"}
+                <span>
+                  {lang === "zh"
+                    ? "日本交流 × EMI 跨國團隊"
+                    : lang === "en"
+                      ? "Japan exchange × EMI teams"
+                      : "일본 교류 × EMI 팀워크"}
+                </span>
               </div>
             </div>
             <div className="stat">
               <span className="stat-value">
-                300<span>+</span>
+                10<span>+</span>
               </span>
               <div>
-                人規模活動統籌<span>跨團隊協作與現場執行</span>
+                {lang === "zh"
+                  ? "競賽與專題成果"
+                  : lang === "en"
+                    ? "Projects & competitions"
+                    : "프로젝트·대회 성과"}
+                <span>
+                  {lang === "zh"
+                    ? "把學習做成可展示的成果"
+                    : lang === "en"
+                      ? "Learning made visible"
+                      : "배움을 결과물로"}
+                </span>
               </div>
             </div>
           </div>
         </div>
 
         <section id="about" className="about-section page-width section-space">
-          <SectionIndex number="01" english="ABOUT & EXPERTISE" />
+          <SectionIndex number="01" label={t.section[0]} />
           <div className="about-heading">
             <h2>
-              不只寫程式，
-              <br />
-              更在乎解決什麼問題。
+              <Lines text={t.aboutTitle} />
             </h2>
             <div className="about-text">
-              <p>
-                我是吳冠毅，具備資訊管理的學習背景。從真實店家的需求訪談，到企業系統服務的實習，我逐漸找到自己喜歡的工作方式：先理解問題，再把想法拆解成能實作的步驟。
-              </p>
-              <p>
-                專題讓我累積技術，團隊讓我學會溝通。我期待在系統分析與軟體開發的工作中，讓每一行程式都更貼近使用者的需要。
-              </p>
+              {t.aboutText.map(text => (
+                <p key={text}>{text}</p>
+              ))}
               <div className="education-line">
                 <span className="education-dot" />
-                <span>國立嘉義大學・資訊管理學系</span>
-                <small>2020 — 2024¹</small>
+                <span>{t.school}</span>
+                <small>
+                  {lang === "zh"
+                    ? "碩二"
+                    : lang === "en"
+                      ? "M.S. Year 2"
+                      : "석사 2년차"}
+                </small>
               </div>
             </div>
           </div>
@@ -310,7 +428,21 @@ export default function Home() {
                     <Icon size={22} strokeWidth={1.5} />
                     <span>0{index + 1}</span>
                   </div>
-                  <h3>{group.title}</h3>
+                  <h3>
+                    {lang === "zh"
+                      ? group.title
+                      : index === 0
+                        ? lang === "en"
+                          ? "Software development"
+                          : "소프트웨어 개발"
+                        : index === 1
+                          ? lang === "en"
+                            ? "Data & systems"
+                            : "데이터·시스템"
+                          : lang === "en"
+                            ? "Tools & workflow"
+                            : "도구·워크플로"}
+                  </h3>
                   <p>{group.english}</p>
                   <div className="tags">
                     {group.tags.map(tag => (
@@ -323,34 +455,118 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="graduate" className="graduate-section section-space">
+          <div className="page-width">
+            <SectionIndex number="02" label={t.section[1]} />
+            <div className="section-heading graduate-heading">
+              <div>
+                <h2>
+                  <Lines text={t.graduateTitle} />
+                </h2>
+                <p>{t.graduateDesc}</p>
+              </div>
+              <span className="graduate-badge">
+                <Globe2 size={18} /> {t.current}
+              </span>
+            </div>
+            <div className="graduate-layout">
+              <div className="graduate-profile">
+                <span className="eyebrow">{t.current}</span>
+                <h3>{t.master}</h3>
+                <div className="graduate-research">
+                  <Cloud size={24} />
+                  <div>
+                    <strong>{t.research}</strong>
+                    <h4>{t.researchTitle}</h4>
+                    <p>{t.researchText}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="exchange-cards">
+                <article className="exchange-card">
+                  <span className="exchange-icon">
+                    <Plane size={21} />
+                  </span>
+                  <div>
+                    <span className="eyebrow">01 / {t.international}</span>
+                    <h3>{t.japan}</h3>
+                    <p>{t.japanText}</p>
+                    <div className="project-tags">
+                      <span>Japan</span>
+                      <span>Rakuten</span>
+                      <span>Cross-cultural</span>
+                    </div>
+                  </div>
+                </article>
+                <article className="exchange-card">
+                  <span className="exchange-icon">
+                    <BookOpen size={21} />
+                  </span>
+                  <div>
+                    <span className="eyebrow">02 / EMI</span>
+                    <h3>{t.emi}</h3>
+                    <p>{t.emiText}</p>
+                    <div className="project-tags">
+                      <span>English-medium</span>
+                      <span>Teamwork</span>
+                      <span>Software</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div className="milestones">
+              <div>
+                <span className="eyebrow">{t.milestones}</span>
+                <p>
+                  {lang === "zh"
+                    ? "以研究、競賽與雲端能力，持續拓展專業邊界。"
+                    : lang === "en"
+                      ? "Extending my professional edge through research, competitions, and cloud skills."
+                      : "연구, 대회, 클라우드 역량으로 전문성의 경계를 넓혀가고 있습니다."}
+                </p>
+              </div>
+              <ol>
+                {t.milestoneItems.map((item, i) => (
+                  <li key={item}>
+                    <span>0{i + 1}</span>
+                    {item}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
         <section id="work" className="work-section section-space">
           <div className="page-width">
-            <SectionIndex number="02" english="SELECTED WORK" />
+            <SectionIndex number="03" label={t.section[2]} />
             <div className="section-heading">
               <div>
-                <h2>把學習，做成作品。</h2>
-                <p>每一個專題，都是一次從問題走向解答的練習。</p>
+                <h2>{t.work}</h2>
+                <p>{t.workDesc}</p>
               </div>
               <span className="work-count">
                 SELECTED PROJECTS <span>01 — 04</span>
               </span>
             </div>
             <div className="work-toolbar">
-              <div className="filters" role="group" aria-label="依作品類型篩選">
-                {filters.map(item => (
+              <div className="filters" role="group" aria-label="Project filter">
+                {filters.map((item, index) => (
                   <button
                     key={item}
-                    onClick={() => setFilter(item)}
-                    aria-pressed={filter === item}
-                    className={filter === item ? "selected" : ""}
+                    onClick={() => setFilter(index)}
+                    aria-pressed={filter === index}
+                    className={filter === index ? "selected" : ""}
                   >
                     {item}
-                    {item === "全部作品" && <span>04</span>}
+                    {index === 0 && <span>04</span>}
                   </button>
                 ))}
               </div>
               <span className="filter-hint" aria-live="polite">
-                {String(visibleProjects.length).padStart(2, "0")} 個作品
+                {String(visibleProjects.length).padStart(2, "0")}{" "}
+                {t.projectCount}
               </span>
             </div>
             <div className="project-grid">
@@ -359,7 +575,7 @@ export default function Home() {
                   <button
                     className="project-open"
                     onClick={() => setSelectedProject(project)}
-                    aria-label={`查看${project.title}的作品詳情`}
+                    aria-label={`${project.title} details`}
                   >
                     <div className={`project-visual visual-${project.id}`}>
                       <span className="visual-number">
@@ -388,7 +604,7 @@ export default function Home() {
                             <span />
                             <span />
                             <span />
-                            <small>鹿上有草 / LOCAL CULTURE</small>
+                            <small>LOCAL CULTURE / WEB</small>
                           </div>
                           <img
                             src={project.images[0].src}
@@ -410,7 +626,7 @@ export default function Home() {
                               REAL SOLUTIONS.
                             </span>
                             <Database size={39} strokeWidth={1} />
-                            <span>點餐 × 進貨 × 庫存</span>
+                            <span>ORDER × STOCK × DATA</span>
                           </div>
                         </div>
                       ) : (
@@ -456,11 +672,7 @@ export default function Home() {
                     </div>
                     <span className="project-award">
                       <Trophy size={13} />
-                      {project.award.includes("文件獎")
-                        ? "雙項獲獎"
-                        : project.award.includes("第三")
-                          ? "競賽第三名"
-                          : "競賽第二名"}
+                      {project.award}
                     </span>
                   </div>
                 </article>
@@ -473,25 +685,23 @@ export default function Home() {
           id="experience"
           className="experience-section page-width section-space"
         >
-          <SectionIndex number="03" english="EXPERIENCE & GROWTH" />
+          <SectionIndex number="04" label={t.section[3]} />
           <div className="experience-layout">
             <div className="experience-intro">
               <h2>
-                走進現場，
-                <br />
-                學會把事情做好。
+                <Lines text={t.experience} />
               </h2>
               <p>
-                從製造現場到資訊系統，
-                <br />
-                讓每一次實作，都成為下一步的養分。
+                <Lines text={t.experienceDesc} />
               </p>
               <div className="experience-quote">
                 <span>“</span>
                 <p>
-                  一群人的力量，
-                  <br />
-                  遠比一個人來得堅強。
+                  {lang === "zh"
+                    ? "一群人的力量，\n遠比一個人來得堅強。"
+                    : lang === "en"
+                      ? "A team is stronger\nthan any one person."
+                      : "한 사람보다\n팀의 힘이 강합니다."}
                 </p>
               </div>
             </div>
@@ -500,57 +710,91 @@ export default function Home() {
                 <div className="timeline-date">
                   2023 <span>SUMMER INTERNSHIP</span>
                 </div>
-                <h3>IT／系統分析實習</h3>
+                <h3>
+                  {lang === "zh"
+                    ? "IT／系統分析實習"
+                    : lang === "en"
+                      ? "IT / Systems Analyst Intern"
+                      : "IT / 시스템 분석 인턴"}
+                </h3>
                 <div className="timeline-company">
-                  緯創資通 <span>Wistron</span>
+                  Wistron <span>緯創資通</span>
                 </div>
                 <p>
-                  參與全球客戶訂購與退換貨相關系統服務，在輔導員與團隊帶領下，累積企業資料庫開發及需求溝通的實務經驗。
+                  {lang === "zh"
+                    ? "參與全球客戶訂購與退換貨相關系統服務，在輔導員與團隊帶領下，累積企業資料庫開發及需求溝通的實務經驗。"
+                    : lang === "en"
+                      ? "Supported ordering and return services for global customers, building practical experience in enterprise databases and requirements communication."
+                      : "글로벌 고객의 주문·반품 시스템 서비스를 지원하며 기업 데이터베이스와 요구사항 소통 경험을 쌓았습니다."}
                 </p>
                 <ul>
+                  <li>SQL Server</li>
                   <li>
-                    運用 SQL Server 進行程式開發，協助整理與簡化系統邏輯。
+                    {lang === "zh"
+                      ? "需求溝通與系統服務"
+                      : lang === "en"
+                        ? "Requirements & system services"
+                        : "요구사항·시스템 서비스"}
                   </li>
-                  <li>與團隊協作理解客戶需求，主動學習企業平台與工作流程。</li>
                 </ul>
                 <div className="project-tags">
                   <span>SQL Server</span>
-                  <span>需求溝通</span>
-                  <span>系統服務</span>
+                  <span>Systems</span>
+                  <span>Communication</span>
                 </div>
               </article>
               <article className="timeline-item">
                 <div className="timeline-date">
                   2022 <span>SUMMER INTERNSHIP</span>
                 </div>
-                <h3>SMT 製程與維護實習</h3>
+                <h3>
+                  {lang === "zh"
+                    ? "SMT 製程與維護實習"
+                    : lang === "en"
+                      ? "SMT Process & Maintenance Intern"
+                      : "SMT 공정·유지보수 인턴"}
+                </h3>
                 <div className="timeline-company">
-                  緯創資通 <span>Wistron</span>
+                  Wistron <span>緯創資通</span>
                 </div>
                 <p>
-                  參與 PCB
-                  板製程與維護，從產線現場認識電腦零件背後的製造流程，學習在緊密分工的環境中維持責任感與合作默契。
+                  {lang === "zh"
+                    ? "參與 PCB 板製程與維護，從產線現場認識電腦零件背後的製造流程，在緊密分工中培養責任感與合作默契。"
+                    : lang === "en"
+                      ? "Worked with PCB manufacturing and maintenance, learning the production process and the discipline of close team collaboration."
+                      : "PCB 제조와 유지보수에 참여하며 생산 공정과 긴밀한 팀 협업을 배웠습니다."}
                 </p>
                 <div className="project-tags">
-                  <span>PCB 製程</span>
-                  <span>現場實務</span>
-                  <span>團隊合作</span>
+                  <span>PCB</span>
+                  <span>Manufacturing</span>
+                  <span>Teamwork</span>
                 </div>
               </article>
               <article className="timeline-item">
                 <div className="timeline-date">
                   2021 <span>LEADERSHIP</span>
                 </div>
-                <h3>教學長／耶誕舞會總召</h3>
-                <div className="timeline-company">嘉義大學蘭潭勁舞社</div>
+                <h3>
+                  {lang === "zh"
+                    ? "教學長／耶誕舞會總召"
+                    : lang === "en"
+                      ? "Dance mentor / Event lead"
+                      : "댄스 멘토 / 행사 총괄"}
+                </h3>
+                <div className="timeline-company">
+                  National Chiayi University・Dance Society
+                </div>
                 <p>
-                  統籌 300
-                  人以上的耶誕表演活動，從時程安排、人員分工到贊助商與器材廠商聯繫，與夥伴一起把計畫帶到舞台上。
+                  {lang === "zh"
+                    ? "統籌 300 人以上耶誕表演活動，從時程安排、人員分工到贊助商與器材廠商聯繫，與夥伴把計畫帶到舞台上。"
+                    : lang === "en"
+                      ? "Led a 300+ person Christmas performance, coordinating schedules, teams, sponsors, and vendors."
+                      : "300명 이상 규모의 크리스마스 공연을 총괄하며 일정, 팀, 후원사와 업체를 조율했습니다."}
                 </p>
                 <div className="project-tags">
-                  <span>活動統籌</span>
-                  <span>跨團隊協作</span>
-                  <span>溝通協調</span>
+                  <span>Leadership</span>
+                  <span>Planning</span>
+                  <span>Coordination</span>
                 </div>
               </article>
             </div>
@@ -558,32 +802,42 @@ export default function Home() {
           <div className="credentials">
             <div>
               <span className="eyebrow">PROFESSIONAL CREDENTIALS</span>
-              <h3>用持續學習，累積底氣。</h3>
+              <h3>{t.credentials}</h3>
             </div>
             <div className="credential-item">
               <span className="credential-icon">
-                <FileText size={23} strokeWidth={1.5} />
+                <FileText size={23} />
               </span>
               <div>
-                <h4>OCAJP Java 專業證照</h4>
+                <h4>OCAJP Java</h4>
                 <p>JAVA PROGRAMMING</p>
               </div>
               <span className="credential-year">
-                2023
-                <ArrowUpRight size={16} />
+                2023 <ArrowUpRight size={16} />
               </span>
             </div>
             <div className="credential-item">
               <span className="credential-icon">
-                <Database size={23} strokeWidth={1.5} />
+                <Database size={23} />
               </span>
               <div>
-                <h4>ERP 規劃師</h4>
+                <h4>ERP Planner</h4>
                 <p>ENTERPRISE RESOURCE PLANNING</p>
               </div>
               <span className="credential-year">
-                2023
-                <ArrowUpRight size={16} />
+                2023 <ArrowUpRight size={16} />
+              </span>
+            </div>
+            <div className="credential-item">
+              <span className="credential-icon">
+                <Cloud size={23} />
+              </span>
+              <div>
+                <h4>AWS Cloud Practitioner</h4>
+                <p>CLOUD FOUNDATIONS</p>
+              </div>
+              <span className="credential-year">
+                2024 <ArrowUpRight size={16} />
               </span>
             </div>
           </div>
@@ -591,28 +845,20 @@ export default function Home() {
 
         <section id="contact" className="contact-section">
           <div className="page-width">
-            <SectionIndex number="04" english="LET’S CONNECT" />
+            <SectionIndex number="05" label={t.section[4]} />
             <div className="contact-layout">
               <div>
-                <p className="contact-kicker">
-                  下一個有意義的專案，也許就從對話開始。
-                </p>
+                <p className="contact-kicker">{t.contactKicker}</p>
                 <h2>
-                  一起聊聊，
-                  <br />
-                  <span>新的可能。</span>
+                  <Lines text={t.contactTitle} />
                   <MoveUpRight className="contact-arrow" strokeWidth={1} />
                 </h2>
-                <p className="contact-description">
-                  如果你正在尋找樂於學習、重視合作，
-                  <br />
-                  也願意把需求一步步實現的夥伴，歡迎認識我。
-                </p>
+                <p className="contact-description">{t.contactDesc}</p>
               </div>
               <div className="contact-card">
                 <Mail size={27} strokeWidth={1.3} />
-                <h3>讓我們保持聯繫</h3>
-                {contactEmail ? (
+                <h3>{t.keep}</h3>
+                {contactEmail && (
                   <>
                     <a className="email-link" href={`mailto:${contactEmail}`}>
                       {contactEmail}
@@ -623,34 +869,24 @@ export default function Home() {
                         className="button button-dark"
                         href={`mailto:${contactEmail}?subject=${encodeURIComponent("工作機會交流｜吳冠毅")}`}
                       >
-                        寄送 Email <ArrowUpRight size={17} />
+                        {t.send}
+                        <ArrowUpRight size={17} />
                       </a>
                       <button
                         className="icon-button copy-email"
                         onClick={copyEmail}
-                        aria-label="複製聯絡信箱"
+                        aria-label={t.copy}
                       >
                         {copied ? <Check size={19} /> : <Copy size={19} />}
                       </button>
                     </div>
                     <p className="contact-note" role="status">
                       {copyError
-                        ? "無法自動複製，請直接選取上方信箱。"
+                        ? "Please select the email address manually."
                         : copied
-                          ? "信箱已複製。"
-                          : "歡迎分享職缺資訊或邀約交流。"}
+                          ? t.copied
+                          : t.contactNote}
                     </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="contact-private">聯絡信箱尚未公開</p>
-                    <p className="contact-note">
-                      目前為網站初稿，待本人確認後補上公開聯絡方式。
-                    </p>
-                    <button className="text-link" onClick={downloadResume}>
-                      先下載個人簡歷（TXT）
-                      <ArrowDownToLine size={17} />
-                    </button>
                   </>
                 )}
               </div>
@@ -660,19 +896,22 @@ export default function Home() {
       </main>
       <footer className="site-footer page-width">
         <div className="footer-top">
-          <a className="brand-mark" href="#" aria-label="吳冠毅，回到首頁">
+          <a className="brand-mark" href="#" aria-label="Home">
             gw<span>.</span>
           </a>
-          <span>保持好奇，持續前進。</span>
+          <span>{t.footer}</span>
           <a className="back-top" href="#">
-            BACK TO TOP <ArrowUp size={15} />
+            {t.back} <ArrowUp size={15} />
           </a>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} 吳冠毅 · 個人作品集</span>
+          <span>© {new Date().getFullYear()} 吳冠毅 · Personal Portfolio</span>
           <p>
-            依原履歷所載 2021–2023 年經歷整理；後續近況待更新。
-            <br />¹ 大學起訖依原資料記載為 2020.09–2024.06，不推定學位取得。
+            {lang === "zh"
+              ? "研究所與國際交流內容依 2024–2025 年提供資料整理。研究方向為規劃，非已完成論文。"
+              : lang === "en"
+                ? "Graduate and global experiences are based on the supplied 2024–2025 materials. Research directions are planned, not completed papers."
+                : "대학원·국제 교류 내용은 제공된 2024–2025 자료를 바탕으로 정리했습니다. 연구 방향은 계획이며 완료된 논문이 아닙니다."}
           </p>
           <span>BUILT WITH CURIOSITY.</span>
         </div>
@@ -681,6 +920,7 @@ export default function Home() {
         <ProjectDialog
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
+          lang={lang}
         />
       )}
     </>
