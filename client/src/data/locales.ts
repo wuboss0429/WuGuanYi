@@ -35,14 +35,17 @@ export const ui = {
     graduate: "研究所與國際視野",
     graduateTitle: "在跨文化交流中，|把技術放進更大的世界。",
     graduateDesc:
-      "研究所階段，我持續把資訊管理、雲端技術與永續議題連在一起，也透過日本交流、EMI 課程與國際研討會，練習在不同文化與專業之間溝通。",
+      "研究所期間，我以虛擬化身為例，研究如何在混合實境中補回被遮蔽的下半身動作。我也透過海外交流、全英語授課（EMI）與國際研討會，累積跨文化協作經驗。",
     current: "CURRENTLY",
     master: "國立臺北大學資訊管理研究所・碩二",
     exchange: "2026・慶北大學交換學生",
-    research: "研究與發展方向",
-    researchTitle: "數位轉型 × 永續實踐",
+    research: "碩士論文",
+    researchTitle: "於混合實境中即時重建被遮蔽之下半身人體姿態：以虛擬化身為例",
     researchText:
-      "規劃以數位科技如何支持企業永續、低碳旅遊與綠色創新為研究主軸，將資訊管理的分析能力與 ESG 導向的商業轉型連結。",
+      "當腿部被家具等物體擋住、只剩部分關節可見時，我提出的 JNGE 模型結合非均勻圖卷積與 Eigenpose 姿態子空間，利用有限的關節資訊重建完整的 3D 下半身骨架。",
+    researchResult:
+      "我以公開資料集模擬不同程度的關節遮蔽，評估重建的關節位置與角度誤差。結果顯示，模型在部分遮蔽下仍能穩定重建姿態；實際多人混合實境中的即時表現仍待驗證。",
+    graduateSources: "研究內容依碩士論文整理；國際交流經歷涵蓋 2024–2026 年。",
     international: "國際交流經驗",
     japan: "2024・日本國際移動學習計畫",
     japanText:
@@ -119,14 +122,19 @@ export const ui = {
     graduate: "Graduate & Global",
     graduateTitle: "Putting technology into a|larger, more connected world.",
     graduateDesc:
-      "During graduate school, I have connected Information Management, cloud technology, and sustainability through Japan exchange, EMI courses, and international conferences.",
+      "In graduate school, I studied how to reconstruct an avatar’s lower-body pose when it is hidden in mixed reality. I also built cross-cultural collaboration skills through exchanges abroad, English-medium courses (EMI), and international conferences.",
     current: "CURRENTLY",
     master: "National Taipei University・M.S. candidate, Year 2",
     exchange: "2026・Exchange student at Kyungpook National University",
-    research: "Research direction",
-    researchTitle: "Digital transformation × sustainable practice",
+    research: "Master’s thesis",
+    researchTitle:
+      "Real-time reconstruction of the occluded lower-body human posture in mixed reality: Using a virtual avatar as an example",
     researchText:
-      "My planned research connects digital technology with sustainable business operations, low-carbon tourism, and green innovation, bringing information management into ESG-oriented transformation.",
+      "When objects such as furniture hide parts of the legs, my JNGE model combines non-uniform graph convolution with an Eigenpose subspace to reconstruct a complete 3D lower-body skeleton from the joints that remain visible.",
+    researchResult:
+      "Using public datasets, I simulated different levels of joint occlusion and measured errors in joint positions and angles. The model produced stable reconstructions under partial occlusion; real-time performance in live multi-user mixed reality remains to be validated.",
+    graduateSources:
+      "The research summary draws on my master’s thesis. International exchange experiences span 2024–2026.",
     international: "International exchange",
     japan: "2024・International Mobile Learning Program — Japan",
     japanText:
@@ -196,14 +204,19 @@ export const ui = {
     graduate: "대학원·글로벌 시야",
     graduateTitle: "기술을 더 넓고 연결된|세계에 놓다.",
     graduateDesc:
-      "대학원에서 정보관리, 클라우드 기술, 지속가능성을 일본 교류, EMI 수업, 국제 학술대회를 통해 연결하며 다양한 문화와 전문 분야 사이의 소통을 연습하고 있습니다.",
+      "대학원에서 혼합현실 속 아바타의 가려진 하반신 자세를 복원하는 방법을 연구했습니다. 해외 교류, 영어 강의(EMI), 국제 학술대회를 통해 다른 문화권의 사람들과 협업하는 경험도 쌓았습니다.",
     current: "CURRENTLY",
     master: "국립타이베이대학교・정보관리대학원 석사 2년차",
     exchange: "2026・경북대학교 교환학생",
-    research: "연구 방향",
-    researchTitle: "디지털 전환 × 지속가능한 실천",
+    research: "석사 학위논문",
+    researchTitle:
+      "혼합현실에서 가려진 하반신 자세의 실시간 복원: 가상 아바타를 중심으로",
     researchText:
-      "디지털 기술이 지속가능한 경영, 저탄소 관광, 그린 이노베이션을 어떻게 지원하는지 연구할 계획입니다. 정보관리와 ESG 중심의 비즈니스 전환을 연결합니다.",
+      "가구 등의 물체에 다리가 가려졌을 때, 제가 제안한 JNGE 모델은 비균일 그래프 합성곱과 Eigenpose 부분공간을 결합해 보이는 관절만으로 하반신 전체의 3D 골격을 복원합니다.",
+    researchResult:
+      "공개 데이터셋에서 관절이 가려지는 정도를 달리해 관절 위치와 각도의 오차를 평가했습니다. 일부 관절이 가려진 경우에도 안정적으로 자세를 복원했지만, 실제 다중 사용자 혼합현실에서의 실시간 성능은 추가 검증이 필요합니다.",
+    graduateSources:
+      "연구 소개는 석사 학위논문을 바탕으로 작성했습니다. 국제 교류 경험은 2024~2026년의 활동을 담았습니다.",
     international: "국제 교류 경험",
     japan: "2024・일본 국제 모바일 러닝 프로그램",
     japanText:
