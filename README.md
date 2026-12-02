@@ -4,7 +4,8 @@ React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user t
 
 - `pnpm dev`: development server; honors `PORT` (default 3000).
 - `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
+- `pnpm run build:static`: generate the static portfolio in `dist/public/`. Netlify uses this script and publish directory via `netlify.toml`.
+- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes. Applying migrations requires `DATABASE_URL`; generating them does not.
 - `pnpm check` / `pnpm test`: types and application tests.
 
 Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
