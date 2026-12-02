@@ -27,6 +27,9 @@ export const ui = {
     ],
     school: "國立臺北大學・資訊管理研究所",
     undergrad: "國立嘉義大學・資訊管理學系",
+    undergradStatus: "畢業",
+    undergradTranscript: "查看大學成績單",
+    graduateTranscript: "查看研究所成績單",
     work: "把學習，做成作品。",
     workDesc: "每一個專題，都是一次從問題走向解答的練習。",
     all: "全部作品",
@@ -35,16 +38,16 @@ export const ui = {
     graduate: "研究所與國際視野",
     graduateTitle: "在跨文化交流中，|把技術放進更大的世界。",
     graduateDesc:
-      "研究所期間，我以虛擬化身為例，研究如何在混合實境中補回被遮蔽的下半身動作。我也透過海外交流、全英語授課（EMI）與國際研討會，累積跨文化協作經驗。",
+      "研究所期間，我選擇了WCN Lab(無線通訊與網路實驗室)，研究方向專注於元宇宙技術，研究如何在混合實境中重建被遮蔽的下半身姿態動作。同時，我也透過海外交流、全英語授課（EMI）與國際研討會，累積跨文化協作經驗。",
     current: "CURRENTLY",
     master: "國立臺北大學資訊管理研究所・碩二",
     exchange: "2026・慶北大學交換學生",
     research: "碩士論文",
     researchTitle: "於混合實境中即時重建被遮蔽之下半身人體姿態：以虛擬化身為例",
     researchText:
-      "當腿部被家具等物體擋住、只剩部分關節可見時，我提出的 JNGE 模型結合非均勻圖卷積與 Eigenpose 姿態子空間，利用有限的關節資訊重建完整的 3D 下半身骨架。",
-    researchResult:
-      "我以公開資料集模擬不同程度的關節遮蔽，評估重建的關節位置與角度誤差。結果顯示，模型在部分遮蔽下仍能穩定重建姿態；實際多人混合實境中的即時表現仍待驗證。",
+      "隨著元宇宙和混合實境(Mixed Reality, MR)的發展，虛擬化身(Avatars)在多人互動場景中的應用日益重要。然而，在MR環境中，當人體下半身因環境遮蔽而無法被完整捕捉時，虛擬化身的姿態重建往往面臨挑戰，影響沉浸式體驗的真實性與即時性。本研究提出JNGE模型，一種即時重建被遮蔽下半身姿態的自動化解決方案，透過MR頭盔之前置鏡頭數據與雲端關節數據的整合，結合姿態辨識、遮蔽處理與逆向運動學技術，即時生成符合真實人體結構的3D骨架模型。研究設計涵蓋世界座標對齊、姿態校正與骨架視覺化等流程，並採用平均關節位置誤差(MPJPE)、Procrustes對齊平均關節誤差(PA-MPJPE)以及平均關節角度誤差(MPJAE)作為評估指標，並於實驗結果展示了JNGE模型在遮蔽情境下的準確性與即時性。",
+    researchKeywords:
+      "關鍵詞：混合實境(Mixed Reality)、人體姿態(Human Pose)、下半身遮蔽(Lower body Occlusion)、重建(Reconstruction)",
     graduateSources: "研究內容依碩士論文整理；國際交流經歷涵蓋 2024–2026 年。",
     international: "國際交流經驗",
     japan: "2024・日本國際移動學習計畫",
@@ -57,15 +60,22 @@ export const ui = {
     emiText:
       "在全英語授課的軟體工程課程中，與來自不同國家的同學合作完成系統專案，練習系統整合、問題解決、英文簡報與跨文化協作。",
     milestones: "研究所階段里程碑",
-    milestoneItems: [
-      "2026・9/1–12/18 韓國大邱慶北大學交換學生（進行中）",
-      "2025・10/27–10/31 韓國釜山、晉州國際交流，與釜山大學學生交流",
-      "2025・TWSC2 雲端與服務運算研討會海報：接受論文 TWSC2-48",
-      "2025・ICIM 國際資訊管理研討會：發表人，接受論文 DS10-205",
-      "2025・第55屆全國技能競賽雲端運算：北區第5名、全國前10名",
-      "2024・行動通訊實務競賽智慧數位應用組：全國前10名",
-      "2024・AWS Certified Cloud Practitioner；修習 EMI 雲端運算與軟體工程",
-    ],
+    milestoneItems: {
+      exchange: "2026・9/1–12/18 韓國大邱慶北大學交換學生（進行中）",
+      korea: "2025・10/27–10/31 韓國釜山、晉州國際交流，與釜山大學學生交流",
+      itam: "2025・10/26–10/30 參與韓國晉州 ITAM-31 國際研討會",
+      twsc2: "2025・TWSC2 雲端與服務運算研討會海報：接受論文 TWSC2-48",
+      icim: "2025・ICIM 國際資訊管理研討會：發表人，接受論文 DS10-205",
+      cloudSkills: "2025・第55屆全國技能競賽雲端運算：北區第5名、全國前10名",
+      mobile: "2024・行動通訊實務競賽智慧數位應用組：全國前10名",
+      awsAndEmi: "2024・AWS Certified Cloud Practitioner；修習 EMI 雲端運算與軟體工程",
+    },
+    proofLabels: {
+      itam: "查看參與證明",
+      icim: "查看發表證明",
+      cloudSkills: "查看北區第 5 名獎狀",
+      credential: "查看證照",
+    },
     experience: "走進現場，|學會把事情做好。",
     experienceDesc: "從製造現場到資訊系統，|讓每一次實作，都成為下一步的養分。",
     credentials: "用持續學習，累積底氣。",
@@ -74,7 +84,7 @@ export const ui = {
     contactDesc:
       "如果你正在尋找樂於學習、重視合作，也願意把需求一步步實現的夥伴，歡迎認識我。",
     keep: "讓我們保持聯繫",
-    send: "寄送 Email",
+    send: "用 Gmail 寫信",
     copy: "複製聯絡信箱",
     copied: "信箱已複製。",
     contactNote: "歡迎分享職缺資訊或邀約交流。",
@@ -113,6 +123,9 @@ export const ui = {
     school:
       "National Taipei University・Graduate Institute of Information Management",
     undergrad: "National Chiayi University・Information Management",
+    undergradStatus: "Graduated",
+    undergradTranscript: "View undergraduate transcript",
+    graduateTranscript: "View graduate transcript",
     work: "Learning, made tangible.",
     workDesc:
       "Every project is practice in moving from a question to an answer.",
@@ -122,7 +135,7 @@ export const ui = {
     graduate: "Graduate & Global",
     graduateTitle: "Putting technology into a|larger, more connected world.",
     graduateDesc:
-      "In graduate school, I studied how to reconstruct an avatar’s lower-body pose when it is hidden in mixed reality. I also built cross-cultural collaboration skills through exchanges abroad, English-medium courses (EMI), and international conferences.",
+      "In graduate school, I joined the WCN Lab (Wireless Communications and Networking Laboratory), where I focused on metaverse technologies and studied how to reconstruct occluded lower-body poses in mixed reality. I also gained cross-cultural collaboration experience through exchanges abroad, English-medium instruction (EMI), and international conferences.",
     current: "CURRENTLY",
     master: "National Taipei University・M.S. candidate, Year 2",
     exchange: "2026・Exchange student at Kyungpook National University",
@@ -130,9 +143,9 @@ export const ui = {
     researchTitle:
       "Real-time reconstruction of the occluded lower-body human posture in mixed reality: Using a virtual avatar as an example",
     researchText:
-      "When objects such as furniture hide parts of the legs, my JNGE model combines non-uniform graph convolution with an Eigenpose subspace to reconstruct a complete 3D lower-body skeleton from the joints that remain visible.",
-    researchResult:
-      "Using public datasets, I simulated different levels of joint occlusion and measured errors in joint positions and angles. The model produced stable reconstructions under partial occlusion; real-time performance in live multi-user mixed reality remains to be validated.",
+      "As the metaverse and mixed reality (MR) evolve, avatars play an increasingly important role in multi-user interaction. When objects in an MR environment prevent the lower body from being fully captured, reconstructing avatar poses becomes difficult, compromising the realism and responsiveness of the immersive experience. This study proposes JNGE, an automated model for real-time reconstruction of occluded lower-body poses. It integrates data from the MR headset’s front-facing camera and joint data from the cloud, combining pose recognition, occlusion handling, and inverse kinematics to generate an anatomically plausible 3D skeleton in real time. The workflow includes world-coordinate alignment, pose correction, and skeletal visualization. The study evaluates the model using mean per-joint position error (MPJPE), Procrustes-aligned mean per-joint position error (PA-MPJPE), and mean per-joint angle error (MPJAE). The experimental results demonstrate JNGE’s accuracy and real-time performance under occlusion.",
+    researchKeywords:
+      "Keywords: Mixed Reality, Human Pose, Lower Body Occlusion, Reconstruction",
     graduateSources:
       "The research summary draws on my master’s thesis. International exchange experiences span 2024–2026.",
     international: "International exchange",
@@ -146,15 +159,22 @@ export const ui = {
     emiText:
       "In an English-medium Software Engineering course, I worked with classmates from different countries on a software system project, practicing integration, problem solving, English presentation, and cross-cultural collaboration.",
     milestones: "Graduate milestones",
-    milestoneItems: [
-      "2026・Sep 1–Dec 18: exchange student at Kyungpook National University in Daegu (ongoing)",
-      "2025・Oct 27–31: international exchange in Busan and Jinju; interacted with Pusan National University students",
-      "2025・TWSC2: poster, accepted paper TWSC2-48",
-      "2025・ICIM: presenter, accepted paper DS10-205",
-      "2025・55th National Skills Competition, Cloud Computing: 5th in the North Division; Top 10 nationally",
-      "2024・Mobile Communications Practice Competition, Smart Digital Application: Top 10 nationally",
-      "2024・AWS Certified Cloud Practitioner; EMI Cloud Computing and Software Engineering courses",
-    ],
+    milestoneItems: {
+      exchange: "2026・Sep 1–Dec 18: exchange student at Kyungpook National University in Daegu (ongoing)",
+      korea: "2025・Oct 27–31: international exchange in Busan and Jinju; interacted with Pusan National University students",
+      itam: "2025・Oct 26–30: attended the ITAM-31 conference in Jinju, South Korea",
+      twsc2: "2025・TWSC2: poster, accepted paper TWSC2-48",
+      icim: "2025・ICIM: presenter, accepted paper DS10-205",
+      cloudSkills: "2025・55th National Skills Competition, Cloud Computing: 5th in the North Division; Top 10 nationally",
+      mobile: "2024・Mobile Communications Practice Competition, Smart Digital Application: Top 10 nationally",
+      awsAndEmi: "2024・AWS Certified Cloud Practitioner; EMI Cloud Computing and Software Engineering courses",
+    },
+    proofLabels: {
+      itam: "View participation certificate",
+      icim: "View presentation certificate",
+      cloudSkills: "View North Division 5th-place award",
+      credential: "View certification",
+    },
     experience: "Step into the field,|learn to make things work.",
     experienceDesc:
       "From manufacturing floors to information systems,|every hands-on experience becomes the next step.",
@@ -164,7 +184,7 @@ export const ui = {
     contactDesc:
       "If you are looking for someone curious, collaborative, and willing to turn requirements into working solutions, I would be glad to connect.",
     keep: "Let’s stay in touch",
-    send: "Send email",
+    send: "Compose in Gmail",
     copy: "Copy email",
     copied: "Email copied.",
     contactNote: "Open to sharing opportunities and conversations.",
@@ -196,6 +216,9 @@ export const ui = {
     ],
     school: "국립타이베이대학교・정보관리대학원",
     undergrad: "국립자이대학교・정보관리학과",
+    undergradStatus: "졸업",
+    undergradTranscript: "학부 성적증명서 보기",
+    graduateTranscript: "대학원 성적증명서 보기",
     work: "배움을 작품으로.",
     workDesc: "모든 프로젝트는 질문에서 답으로 나아가는 연습입니다.",
     all: "전체 프로젝트",
@@ -204,7 +227,7 @@ export const ui = {
     graduate: "대학원·글로벌 시야",
     graduateTitle: "기술을 더 넓고 연결된|세계에 놓다.",
     graduateDesc:
-      "대학원에서 혼합현실 속 아바타의 가려진 하반신 자세를 복원하는 방법을 연구했습니다. 해외 교류, 영어 강의(EMI), 국제 학술대회를 통해 다른 문화권의 사람들과 협업하는 경험도 쌓았습니다.",
+      "대학원에서는 WCN Lab(무선통신 및 네트워크 연구실)에 소속되어 메타버스 기술을 중심으로 혼합현실에서 가려진 하반신 자세를 복원하는 방법을 연구했습니다. 또한 해외 교류, 영어 강의(EMI), 국제 학술대회를 통해 다양한 문화권의 사람들과 협업하는 경험을 쌓았습니다.",
     current: "CURRENTLY",
     master: "국립타이베이대학교・정보관리대학원 석사 2년차",
     exchange: "2026・경북대학교 교환학생",
@@ -212,9 +235,9 @@ export const ui = {
     researchTitle:
       "혼합현실에서 가려진 하반신 자세의 실시간 복원: 가상 아바타를 중심으로",
     researchText:
-      "가구 등의 물체에 다리가 가려졌을 때, 제가 제안한 JNGE 모델은 비균일 그래프 합성곱과 Eigenpose 부분공간을 결합해 보이는 관절만으로 하반신 전체의 3D 골격을 복원합니다.",
-    researchResult:
-      "공개 데이터셋에서 관절이 가려지는 정도를 달리해 관절 위치와 각도의 오차를 평가했습니다. 일부 관절이 가려진 경우에도 안정적으로 자세를 복원했지만, 실제 다중 사용자 혼합현실에서의 실시간 성능은 추가 검증이 필요합니다.",
+      "메타버스와 혼합현실(MR)이 발전하면서 다중 사용자 상호작용에서 가상 아바타의 역할이 커지고 있습니다. 그러나 혼합현실 환경에서 주변 물체에 가려 하반신을 온전히 포착하지 못하면 아바타의 자세를 복원하기 어려워 몰입 경험의 현실감과 실시간성이 떨어집니다. 본 연구는 가려진 하반신 자세를 실시간으로 복원하는 자동화 모델 JNGE를 제안합니다. 혼합현실 헤드셋의 전면 카메라 데이터와 클라우드 관절 데이터를 통합하고, 자세 인식, 가림 처리, 역기구학을 결합해 인체 구조에 맞는 3D 골격을 실시간으로 생성합니다. 연구 절차에는 월드 좌표계 정렬, 자세 보정, 골격 시각화가 포함됩니다. 평균 관절 위치 오차(MPJPE), 프로크루스테스 정렬 후 평균 관절 위치 오차(PA-MPJPE), 평균 관절 각도 오차(MPJAE)를 평가 지표로 사용했으며, 실험 결과는 가림 상황에서 JNGE의 정확도와 실시간 성능을 보여줍니다.",
+    researchKeywords:
+      "핵심어: 혼합현실(Mixed Reality), 인체 자세(Human Pose), 하반신 가림(Lower Body Occlusion), 복원(Reconstruction)",
     graduateSources:
       "연구 소개는 석사 학위논문을 바탕으로 작성했습니다. 국제 교류 경험은 2024~2026년의 활동을 담았습니다.",
     international: "국제 교류 경험",
@@ -228,15 +251,22 @@ export const ui = {
     emiText:
       "영어로 진행된 소프트웨어 공학 수업에서 여러 국가의 학생들과 시스템 프로젝트를 완성하며 통합, 문제 해결, 영어 발표, 다문화 협업을 경험했습니다.",
     milestones: "대학원 주요 이정표",
-    milestoneItems: [
-      "2026・9/1–12/18 대구 경북대학교 교환학생 (진행 중)",
-      "2025・10/27–10/31 부산·진주 국제 교류, 부산대학교 학생들과 교류",
-      "2025・TWSC2: 포스터, 논문 TWSC2-48 채택",
-      "2025・ICIM: 발표자, 논문 DS10-205 채택",
-      "2025・제55회 전국기능경기대회 클라우드 컴퓨팅: 북부 5위, 전국 Top 10",
-      "2024・모바일 커뮤니케이션 실무경진대회 스마트 디지털 응용: 전국 Top 10",
-      "2024・AWS Certified Cloud Practitioner 취득; EMI 클라우드 컴퓨팅·소프트웨어 공학 수강",
-    ],
+    milestoneItems: {
+      exchange: "2026・9/1–12/18 대구 경북대학교 교환학생 (진행 중)",
+      korea: "2025・10/27–10/31 부산·진주 국제 교류, 부산대학교 학생들과 교류",
+      itam: "2025・10/26–10/30 한국 진주 ITAM-31 국제 학술대회 참가",
+      twsc2: "2025・TWSC2: 포스터, 논문 TWSC2-48 채택",
+      icim: "2025・ICIM: 발표자, 논문 DS10-205 채택",
+      cloudSkills: "2025・제55회 전국기능경기대회 클라우드 컴퓨팅: 북부 5위, 전국 Top 10",
+      mobile: "2024・모바일 커뮤니케이션 실무경진대회 스마트 디지털 응용: 전국 Top 10",
+      awsAndEmi: "2024・AWS Certified Cloud Practitioner 취득; EMI 클라우드 컴퓨팅·소프트웨어 공학 수강",
+    },
+    proofLabels: {
+      itam: "참가 확인서 보기",
+      icim: "발표 확인서 보기",
+      cloudSkills: "북부 지역 5위 상장 보기",
+      credential: "자격증 보기",
+    },
     experience: "현장에 들어가|일을 완성하는 법을 배웁니다.",
     experienceDesc:
       "제조 현장에서 정보 시스템까지,|모든 실습은 다음 단계의 기반이 됩니다.",
@@ -246,7 +276,7 @@ export const ui = {
     contactDesc:
       "배움을 즐기고 협업을 중요하게 생각하며 요구사항을 실제 결과로 만들 사람을 찾고 계시다면 연락해 주세요.",
     keep: "연락을 이어가요",
-    send: "이메일 보내기",
+    send: "Gmail에서 메일 쓰기",
     copy: "이메일 복사",
     copied: "이메일을 복사했습니다.",
     contactNote: "채용 기회와 협업 제안을 기다립니다.",
